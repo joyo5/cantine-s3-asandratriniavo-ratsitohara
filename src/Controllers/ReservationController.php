@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Models\Menu;
+use App\Models\Reservation;
+use Flight;
+
+final class ReservationController
+{
+    private const DATE_JOUR_DEFAUT = '2026-03-02';
+
+    public function accueil(): void
+    {
+        $this->afficher(null, 'succes', [], self::DATE_JOUR_DEFAUT);
+    }
+
+    public function reserver(): void
+    {
+        $donnees = Flight::request()->data->getData();
+
+        $client    = $donnees['client'] ?? '';
+        $menu      = $donnees['menu'] ?? '';
+        $couverts  = $donnees['couverts'] ?? '';
+        $dateDebut = $donnees['date_debut'] ?? '';
+        $dateFin   = $donnees['date_fin'] ?? '';
+        $dateJour  = $donnees['date_jour'] ?? '';
+
+        $id = Reservation::inserer($client, $menu, $couverts, $dateDebut, $dateFin, $dateJour);
+
+        $this->afficher("Réservation n° $id enregistrée.", 'succes', [], $dateJour);
+    }
+
+    private function afficher(?string $message, string $type, array $saisie, string $dateJour): void
+    {
+        Flight::render('accueil', [
+            'reservations' => Reservation::getAll(),
+            'menus'        => Menu::getAll(),
+            'message'      => $message,
+            'type'         => $type,
+            'saisie'       => $saisie,
+            'dateJour'     => $dateJour,
+        ]);
+    }
+}
