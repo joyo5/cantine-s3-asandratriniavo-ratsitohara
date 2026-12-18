@@ -107,6 +107,9 @@ Dans ce cas, c'est la regle R1 qui sera affichee en premier, car elle est verifi
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+**1.** On garde les sommes en entiers (Ariary) parce que les calculs doivent être exacts. En PHP, `0.1 + 0.2 == 0.3` est faux : le résultat est `0.30000000000000004`, car les nombres à virgule sont enregistrés avec une approximation binaire. Avec des virgules, le montant affiché pourrait ne pas correspondre au montant enregistré. En utilisant des entiers et `intdiv()`, les pourcentages et l'arrondi à la centaine sont toujours justes.
+
+**2.** Marquer la réservation « annulée » permet de garder une trace au lieu de perdre la ligne. Si on supprimait la ligne, on perdrait le montant d'origine et le remboursement, ainsi que la date d'annulation. On garde aussi le numéro et le client : l'historique reste consultable, et R4 peut libérer les places grâce au filtre `statut = 'confirmee'`.
+
+**3.** Passer la date du jour en paramètre rend les essais reproductibles : on peut rejouer N2-10 à N2-19 avec la date voulue, sans attendre la vraie date. Cela évite aussi les différences d'horloge ou de fuseau horaire entre les machines : deux exécutions avec la même entrée donnent toujours le même résultat.
+
