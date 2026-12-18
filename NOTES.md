@@ -2,12 +2,13 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
 
-Adresse du dépôt public : 
+|             | Nom et prénom                          | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ----------- | --------------------------------------- | ------------------- | ---------------------------- |
+| Étudiant A | ASANDRATRINIAVO Mahatehotia Joyo Praise | ETU4725             | joyo5                        |
+| Étudiant B | RATSITOHARA Adael Eralio                | ETU4754             | ratsitoharaeralio-maker      |
+
+Adresse du dépôt public : https://github.com/joyo5/cantine-s3-asandratriniavo-ratsitohara
 
 ---
 
@@ -88,9 +89,17 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+**1.** Les controles du navigateur ne sont pas suffisants parce qu'ils peuvent etre contournes assez facilement. Par exemple, un utilisateur peut desactiver JavaScript, modifier les champs de la page ou envoyer directement une requete avec curl. Le serveur peut donc recevoir des valeurs incorrectes.
+
+C'est pour cela qu'on doit aussi faire les verifications en PHP, cote serveur. Dans notre projet, les champs sont en texte libre pour pouvoir tester differents cas, comme « abc », « 12,5 » ou une date mal ecrite. Cela permet de verifier que notre programme refuse bien les mauvaises valeurs.
+**2.** Cette regle est appliquee dans la requete SQL qui calcule le nombre de couverts deja reserves. On utilise la condition statut = 'confirmee' dans le WHERE, pour ne compter que les reservations confirmees.
+
+Si on oubliait cette condition, les reservations annulees seraient aussi comptees dans le total. Par exemple, Mme Hanta pourrait croire qu'il n'y a plus assez de places alors qu'en realite, certaines reservations ont ete annulees. Elle pourrait donc refuser des clients inutilement.
+**3.** On verifie les regles dans un ordre precis pour que le programme affiche toujours le meme message lorsqu'il y a plusieurs erreurs. Cela permet aussi d'eviter de faire certains calculs avec des donnees incorrectes.
+
+Par exemple, si un utilisateur saisit « abc » comme nombre de couverts et met une date de fin anterieure a la date de debut, il y a deux erreurs en meme temps.
+
+Dans ce cas, c'est la regle R1 qui sera affichee en premier, car elle est verifiee avant R2. Une fois le nombre de couverts corrige, le programme pourra ensuite afficher l'erreur concernant les dates.
 
 ### Niveau 2
 
