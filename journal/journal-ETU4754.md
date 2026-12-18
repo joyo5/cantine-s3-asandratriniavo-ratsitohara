@@ -12,6 +12,7 @@
 | 2026-12-18 | T3 : R3 et R4 dans `src/Disponibilite.php`, branchés dans `ReservationController` après R2 | 89a072b | N1-15 à N1-24 | A a relu : N1-15 à N1-24 réussis, aucune correction nécessaire |
 | 2026-12-18 | T4 : fin des jeux d'essai du niveau 1 et relecture croisée | a58448c | N1-01 à N1-24 (tests terminés : A a vérifié N1-01 à N1-14, j'ai vérifié N1-15 à N1-24) | B a relu T1 et T2 de A (R1/R2) : conforme, aucune erreur trouvée. |
 | 2026-12-18 | T5 : R5, R6 et R7 dans `src/Prix.php`, branchement dans `ReservationController` | 130857d | N2-01 à N2-09 (calcul vérifié ; N2-01, N2-04 et N2-09 aussi via le formulaire, montants enregistrés et affichés) | En attente de la relecture de A |
+| 2026-12-18 | T7 : jeux d'essai du niveau 2 sur le code de A (R8) et réponses aux questions | f353ea6 | N2-10 à N2-19 (remboursements 100 %, 50 % et 0 % ; refus : déjà commencée, déjà annulée, numéro inconnu) | B a relu T6 de A (R8) : conforme, aucune erreur trouvée. |
 
 ## Difficultés rencontrées
 - R4 ne doit pas compter les réservations annulées : la requête filtre sur `statut = 'confirmee'`.
