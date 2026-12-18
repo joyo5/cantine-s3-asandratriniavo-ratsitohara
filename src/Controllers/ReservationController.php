@@ -8,6 +8,7 @@ use App\Models\Menu;
 use App\Models\Reservation;
 use App\Validation;
 use Flight;
+use DateTime;
 
 final class ReservationController
 {
@@ -57,6 +58,56 @@ final class ReservationController
 
         $this->afficher(
             "Réservation n° $id enregistrée. Montant : " . number_format($montant, 0, '', ' ') . ' Ar.',
+            'succes',
+            [],
+            $dateJour
+        );
+    }
+
+    public function annuler(string $id): void
+    {
+        $donnees  = Flight::request()->data->getData();
+        $dateJour = $donnees['date_jour'] ?? '';
+
+        $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+        if ($jour === false || $jour->format('Y-m-d') !== $dateJour) {
+            $this->afficher('R8 : la date du jour doit être au format AAAA-MM-JJ et exister.', 'erreur', [], $dateJour);
+            return;
+        }
+
+        $reservation = ctype_digit($id) ? Reservation::getById((int) $id) : false;
+        if ($reservation === false) {
+            $this->afficher("R8 : la réservation n° $id n'existe pas.", 'erreur', [], $dateJour);
+            return;
+        }
+
+        if ($reservation['statut'] === 'annulee') {
+            $this->afficher("R8 : la réservation n° $id est déjà annulée.", 'erreur', [], $dateJour);
+            return;
+        }
+
+        $debut = new DateTime($reservation['date_debut']);
+        $ecart = (int) $jour->diff($debut)->format('%r%a');
+        if ($ecart < 0) {
+            $this->afficher("R8 : la réservation n° $id a déjà commencé, elle ne peut plus être annulée.", 'erreur', [], $dateJour);
+            return;
+        }
+
+        if ($ecart >= 7) {
+            $pourcentage = 100;
+        } elseif ($ecart >= 3) {
+            $pourcentage = 50;
+        } else {
+            $pourcentage = 0;
+        }
+
+        $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+        Reservation::annuler((int) $id, $dateJour, $remboursement);
+
+        $ariary = number_format($remboursement, 0, '', ' ') . ' Ar';
+        $this->afficher(
+            "Réservation n° $id annulée. Remboursement : $ariary ($pourcentage %).",
             'succes',
             [],
             $dateJour

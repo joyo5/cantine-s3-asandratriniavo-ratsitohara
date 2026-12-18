@@ -34,4 +34,28 @@ final class Reservation
             ->query('SELECT * FROM reservations ORDER BY date_debut, id')
             ->fetchAll();
     }
+
+    public static function getById(int $id): array|false
+    {
+        $stmt = Database::connexion()->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->fetch();
+    }
+
+    public static function annuler(int $id, string $dateJour, int $remboursement): void
+    {
+        $stmt = Database::connexion()->prepare(
+            "UPDATE reservations
+             SET statut = 'annulee',
+                 date_annulation = :date_annulation,
+                 remboursement = :remboursement
+             WHERE id = :id"
+        );
+        $stmt->execute([
+            ':date_annulation' => $dateJour,
+            ':remboursement'   => $remboursement,
+            ':id'              => $id,
+        ]);
+    }
 }
