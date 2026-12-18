@@ -5,11 +5,12 @@
 
 ## Usages de l'IA
 
-| N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-|---|---|---|---|---|---|---|
-| 1 | 2026-12-18 | Claude | Aide à la mise en place du système de réservation et de son insertion en base de données. | Modifiée pour respecter l'organisation du projet en Models et Controllers. | À COMPLÉTER (test d'une réservation dans le navigateur). | À COMPLÉTER |
-| 2 | 2026-12-18 | Claude | Aide à l'organisation des fichiers du projet, à la création des routes et à la résolution d'un problème de chargement des classes. | Gardée après adaptation à la structure existante du projet. | À COMPLÉTER (vérification des fichiers PHP et test des routes). | À COMPLÉTER |
 
+| N° | Date       | Outil  | Demande (résumé)                                                                                                                       | Réponse : gardée, modifiée ou rejetée (pourquoi)                        | Vérification faite | Hash du commit |
+| --- | ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------- | -------------- |
+| 1   | 2026-12-18 | Claude | Aide à la mise en place du système de réservation et de son insertion en base de données.                                            | Modifiée pour respecter l'organisation du projet en Models et Controllers. |  N1-09                   | ab5ddfc        |
+| 2   | 2026-12-18 | Claude | Aide à l'organisation des fichiers du projet, à la création des routes et à la résolution d'un problème de chargement des classes. | Gardée après adaptation à la structure existante du projet.              |  N1-01 à N1-08, N1-10 à N1-14, N1-09                   | ab5ddfc        |
+| 3   | 2026-12-18 | Claude | Plan de T2 : ordre et contenu des contrôles R1 et R2                                                                                    | **Gardée**                                                                | N1-01 à N1-14      | 7bbdd71        |
 
 ## Bilan personnel
 

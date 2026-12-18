@@ -1,4 +1,4 @@
-# Journal de travail : ETU4725
+* [ ]  Journal de travail : ETU4725
 
 - **Nom et prénom** : ASANDRATRINIAVO Mahatehotia Joyo Praise
 - **Numéro d'étudiant** : ETU4725
@@ -9,11 +9,11 @@
 ## Journal des tâches
 
 
-| Date             | Tâche                                                                                                                     | Hash du commit | Jeux d'essai vérifiés (numéros)                         | Relecture croisée (qui a relu, remarque) |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- | ----------------------------------------- |
-| 2026-12-18 13:57 | Dépôt public créé, premier commit « Projet de départ »                                                              | 9a9aa37        | Page d'accueil affichée                                   | ---                                       |
-| 2026-12-18 14:45 | T1 : route`POST /reserver`, enregistrement avec montant 0, message de succès (structure `src/controllers` et `src/model`) | ab5ddfc        | N1-09 (la réservation apparaît dans la liste, montant 0) | ---                                       |
-|                  |                                                                                                                            |                |                                                            |                                           |
+| Date             | Tâche                                                                                                                      | Hash du commit | Jeux d'essai vérifiés (numéros)                         | Relecture croisée (qui a relu, remarque) |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| 2026-12-18 13:57 | Dépôt public créé, premier commit « Projet de départ »                                                               | 9a9aa37        | Page d'accueil affichée                                   | ---                                       |
+| 2026-12-18 14:45 | T1 : route`POST /reserver`, enregistrement avec montant 0, message de succès (structure `src/Controllers` et `src/Models`) | ab5ddfc        | N1-09 (la réservation apparaît dans la liste, montant 0) | ---                                       |
+| 2026-12-18 15:08 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée)                                                                         | 7bbdd71        | N1-01 à N1-08, N1-10 à N1-14, N1-09 (toujours accepté)  | ---                                       |
 
 ## Difficultés rencontrées
 
