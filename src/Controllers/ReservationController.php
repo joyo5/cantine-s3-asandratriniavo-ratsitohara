@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Menu;
 use App\Models\Reservation;
+use App\Validation;
 use Flight;
 
 final class ReservationController
@@ -26,7 +27,21 @@ final class ReservationController
         $dateFin   = $donnees['date_fin'] ?? '';
         $dateJour  = $donnees['date_jour'] ?? '';
 
-        $id = Reservation::inserer($client, $menu, $couverts, $dateDebut, $dateFin, $dateJour);
+        $saisie = [
+            'client'     => $client,
+            'menu'       => $menu,
+            'couverts'   => $couverts,
+            'date_debut' => $dateDebut,
+            'date_fin'   => $dateFin,
+        ];
+
+        $erreur = Validation::valider($client, $menu, $couverts, $dateDebut, $dateFin);
+        if ($erreur !== null) {
+            $this->afficher($erreur, 'erreur', $saisie, $dateJour);
+            return;
+        }
+
+        $id = Reservation::inserer(trim($client), $menu, $couverts, $dateDebut, $dateFin, $dateJour);
 
         $this->afficher("Réservation n° $id enregistrée.", 'succes', [], $dateJour);
     }
