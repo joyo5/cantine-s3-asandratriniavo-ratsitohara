@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Disponibilite;
+use App\Prix;
 use App\Models\Menu;
 use App\Models\Reservation;
 use App\Validation;
@@ -51,9 +52,15 @@ final class ReservationController
             return;
         }
 
-        $id = Reservation::inserer(trim($client), $menu, $couverts, $dateDebut, $dateFin, $dateJour);
+        $montant = Prix::calculer($menu, $couverts, $dateDebut, $dateFin, $dateJour);
+        $id = Reservation::inserer(trim($client), $menu, $couverts, $dateDebut, $dateFin, $dateJour, $montant);
 
-        $this->afficher("Réservation n° $id enregistrée.", 'succes', [], $dateJour);
+        $this->afficher(
+            "Réservation n° $id enregistrée. Montant : " . number_format($montant, 0, '', ' ') . ' Ar.',
+            'succes',
+            [],
+            $dateJour
+        );
     }
 
     private function afficher(?string $message, string $type, array $saisie, string $dateJour): void
