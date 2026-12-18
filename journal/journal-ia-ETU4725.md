@@ -1,20 +1,15 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU4725
 
-> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
-> L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
-> Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
-
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : ASANDRATRINIAVO Mahatehotia Joyo Praise
+- **Numéro d'étudiant** : ETU4725
 
 ## Usages de l'IA
 
-Une ligne par demande.
-
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 2026-12-18 | Claude | Aide à la mise en place du système de réservation et de son insertion en base de données. | Modifiée pour respecter l'organisation du projet en Models et Controllers. | À COMPLÉTER (test d'une réservation dans le navigateur). | À COMPLÉTER |
+| 2 | 2026-12-18 | Claude | Aide à l'organisation des fichiers du projet, à la création des routes et à la résolution d'un problème de chargement des classes. | Gardée après adaptation à la structure existante du projet. | À COMPLÉTER (vérification des fichiers PHP et test des routes). | À COMPLÉTER |
+
 
 ## Bilan personnel
 
