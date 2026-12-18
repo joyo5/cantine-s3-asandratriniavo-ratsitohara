@@ -14,6 +14,9 @@
 | 2026-12-18 13:57 | Dépôt public créé, premier commit « Projet de départ »                                                               | 9a9aa37        | Page d'accueil affichée                                   | ---                                       |
 | 2026-12-18 14:45 | T1 : route`POST /reserver`, enregistrement avec montant 0, message de succès (structure `src/Controllers` et `src/Models`) | ab5ddfc        | N1-09 (la réservation apparaît dans la liste, montant 0) | B a relu : conforme.                                       |
 | 2026-12-18 15:08 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée)                                                                         | 7bbdd71        | N1-01 à N1-08, N1-10 à N1-14, N1-09 (toujours accepté)  | B a relu : conforme.                                       |
+| 2026-12-18 16:15   | T4 : jeux d'essai du niveau 1 sur le code de mon binôme (R3 et R4)                                                            | 09000e8        | N1-15 à N1-24  | ---                                       |
+
+
 
 ## Difficultés rencontrées
 
