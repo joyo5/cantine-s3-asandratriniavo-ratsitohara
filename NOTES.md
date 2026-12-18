@@ -81,7 +81,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+- R1 et R2 sont dans `src/Validation.php` (A). Elles sont vérifiées en premier pour ne pas travailler sur des saisies incorrectes.
+- R3 et R4 sont dans `src/Disponibilite.php` (B), appelées par le contrôleur après R1/R2 et avant l'enregistrement.
+- R4 compte les couverts avec une requête préparée et filtre sur `statut = 'confirmee'` pour ignorer les annulations.
+- Difficulté : `createFromFormat()` accepte `2026-02-30`. On reformate la date et on la compare à la saisie pour la refuser.
+- La date du jour vient toujours du formulaire, jamais de l'horloge du serveur.
 
 ---
 
