@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Disponibilite;
 use App\Models\Menu;
 use App\Models\Reservation;
 use App\Validation;
@@ -36,6 +37,15 @@ final class ReservationController
         ];
 
         $erreur = Validation::valider($client, $menu, $couverts, $dateDebut, $dateFin);
+        if ($erreur !== null) {
+            $this->afficher($erreur, 'erreur', $saisie, $dateJour);
+            return;
+        }
+
+        $erreur = Disponibilite::verifierR3($dateJour, $dateDebut);
+        if ($erreur === null) {
+            $erreur = Disponibilite::verifierR4($dateDebut, $dateFin, (int) $couverts);
+        }
         if ($erreur !== null) {
             $this->afficher($erreur, 'erreur', $saisie, $dateJour);
             return;
